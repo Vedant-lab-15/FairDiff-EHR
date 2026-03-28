@@ -1,0 +1,71 @@
+{
+  "synthetic": {
+    "performance": {
+      "accuracy": 0.8849721706864564,
+      "f1_score": 0.3673469387755102,
+      "auc_score": 0.6374978377443349,
+      "pr_auc_score": 0.2395240623580361,
+      "precision": 0.35294117647058826,
+      "recall": 0.3829787234042553,
+      "positive_prediction_rate": 0.09461966604823747,
+      "true_negatives": 459,
+      "false_positives": 33,
+      "false_negatives": 29,
+      "true_positives": 18,
+      "n_test_samples": 539,
+      "n_positive_test": 47,
+      "n_predicted_positive": 51,
+      "optimal_threshold": 0.9955698847770691
+    },
+    "fairness": {
+      "demographic_parity_difference": 0.11966959215281361,
+      "equalized_odds_difference": 0.08045977011494254,
+      "selection_rate_group_0": 0.06153846153846154,
+      "selection_rate_group_1": 0.18120805369127516,
+      "selection_rate_overall": 0.09461966604823747
+    },
+    "statistical_fidelity": {
+      "mean_js_divergence": 0.8840309356644354,
+      "median_js_divergence": 0.8072844976525423,
+      "max_js_divergence": 1.0,
+      "mean_ks_pvalue": 0.0,
+      "median_ks_pvalue": 0.0,
+      "min_ks_pvalue": 0.0,
+      "mmd_rbf": 0.972402387636491
+    },
+    "label_distribution": {
+      "synthetic_positive_proportion": 0.105,
+      "real_positive_proportion": 0.08719851576994433,
+      "positive_proportion_difference": 0.01780148423005566,
+      "label_chi2_statistic": 0.0,
+      "label_chi2_pvalue": 1.0
+    },
+    "data_info": {
+      "n_train_samples": 5000,
+      "n_test_samples": 539,
+      "n_features": 167,
+      "task": "mortality",
+      "protected_attr": "gender",
+      "model_type": "xgboost",
+      "method_name": "FairDiff-800-Fixed"
+    }
+  },
+  "evaluation_config": {
+    "synthetic_path": "synthetic_data/paper_adversarial_800_5k.npz",
+    "real_test_path": "processed_data/mimic_test.npz",
+    "task": "mortality",
+    "protected_attr": "gender",
+    "model_type": "xgboost",
+    "method_name": "FairDiff-800-Fixed"
+  },
+  "config": {
+    "task": "mortality",
+    "protected_attr": "gender",
+    "model_type": "xgboost",
+    "method_name": "FairDiff-800-Fixed",
+    "fairness_mode": "unknown",
+    "fairness_lambda": 0.0,
+    "epochs": "unknown"
+  },
+  "timestamp": "2026-01-25T13:15:50.333576"
+}

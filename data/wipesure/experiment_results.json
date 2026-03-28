@@ -1,0 +1,143 @@
+{
+  "erasure_time_vs_passes": {
+    "1": {
+      "mean_time": 0.000557708740234375,
+      "std_time": 1.1284474455857319e-05,
+      "samples": 10
+    },
+    "3": {
+      "mean_time": 0.0017189741134643554,
+      "std_time": 8.786833990847733e-05,
+      "samples": 10
+    },
+    "7": {
+      "mean_time": 0.004082584381103515,
+      "std_time": 0.0002704251387051523,
+      "samples": 10
+    },
+    "15": {
+      "mean_time": 0.008841800689697265,
+      "std_time": 0.0004485178937564338,
+      "samples": 10
+    },
+    "35": {
+      "mean_time": 0.02026844024658203,
+      "std_time": 0.0005735809387451558,
+      "samples": 10
+    },
+    "50": {
+      "mean_time": 0.029732894897460938,
+      "std_time": 0.0009671362131000804,
+      "samples": 10
+    }
+  },
+  "verification_time_vs_log_size": {
+    "10": {
+      "mean_time": 5.755424499511719e-05,
+      "std_time": 1.441653884886287e-05,
+      "chain_valid": true
+    },
+    "25": {
+      "mean_time": 0.0001304149627685547,
+      "std_time": 1.6129858279784057e-05,
+      "chain_valid": true
+    },
+    "50": {
+      "mean_time": 0.0002582550048828125,
+      "std_time": 1.8599247139634962e-05,
+      "chain_valid": true
+    },
+    "100": {
+      "mean_time": 0.0004749774932861328,
+      "std_time": 3.658128912156438e-05,
+      "chain_valid": true
+    },
+    "250": {
+      "mean_time": 0.001170206069946289,
+      "std_time": 2.77280909996637e-05,
+      "chain_valid": true
+    },
+    "500": {
+      "mean_time": 0.002431297302246094,
+      "std_time": 9.949878888896655e-05,
+      "chain_valid": true
+    }
+  },
+  "log_growth_vs_wipe_count": {
+    "10": {
+      "log_size_bytes": 4558,
+      "log_size_kb": 4.451171875,
+      "bytes_per_entry": 455.8
+    },
+    "50": {
+      "log_size_bytes": 22854,
+      "log_size_kb": 22.318359375,
+      "bytes_per_entry": 457.08
+    },
+    "100": {
+      "log_size_bytes": 45741,
+      "log_size_kb": 44.6689453125,
+      "bytes_per_entry": 457.41
+    },
+    "500": {
+      "log_size_bytes": 229592,
+      "log_size_kb": 224.2109375,
+      "bytes_per_entry": 459.184
+    },
+    "1000": {
+      "log_size_bytes": 459263,
+      "log_size_kb": 448.4990234375,
+      "bytes_per_entry": 459.263
+    }
+  },
+  "tampering_detection_accuracy": {
+    "clean_chain_valid": true,
+    "tampering_detection": {
+      "0": {
+        "detected": true,
+        "tampered_entries": [
+          0
+        ],
+        "correct_position": true
+      },
+      "25": {
+        "detected": true,
+        "tampered_entries": [
+          0,
+          25
+        ],
+        "correct_position": true
+      },
+      "50": {
+        "detected": true,
+        "tampered_entries": [
+          0,
+          25,
+          50
+        ],
+        "correct_position": true
+      },
+      "75": {
+        "detected": true,
+        "tampered_entries": [
+          0,
+          25,
+          50,
+          75
+        ],
+        "correct_position": true
+      },
+      "99": {
+        "detected": true,
+        "tampered_entries": [
+          0,
+          25,
+          50,
+          75,
+          99
+        ],
+        "correct_position": true
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Method,Accuracy,F1 Score,AUC Score,DP Difference,EO Difference,Training Samples,Test Samples
+FairDiff-Reweight,0.7996289424860853,0.0,0.5,0.0,0.0,1000,539
+Baseline (No Fairness),0.7996289424860853,0.0,0.5,0.0,0.0,1000,539
+FairDiff-Adversarial,0.7996289424860853,0.0,0.5,0.0,0.0,1000,539

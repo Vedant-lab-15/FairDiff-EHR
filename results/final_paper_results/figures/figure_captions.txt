@@ -1,0 +1,19 @@
+pr_curve_best_method.png:
+Figure 1: Precision-Recall curves for the best performing FairDiff-C Adversarial method (800 epochs) 
+compared to random classifier baseline. The method achieves PR-AUC of 0.2395, significantly outperforming 
+the baseline (0.087) on the imbalanced MIMIC-IV mortality prediction task.
+
+comprehensive_results_plot.png:
+Figure 2: Comprehensive comparison of all FairDiff-EHR variants showing ROC-AUC, PR-AUC, and F1 scores. 
+The conditional adversarial method with 800 epochs and optimized evaluation achieves the best performance 
+across all metrics, reaching publication-quality thresholds.
+
+architecture_diagram.png:
+Figure 3: FairDiff-EHR architecture showing the enhanced ETDiff model with conditional embedding for 
+mortality-aware generation and fairness constraints through adversarial training. The model processes 
+EHR time series data with 167 features across 30 timesteps.
+
+summary_diagram.png:
+Figure 4: FairDiff-EHR methodology overview illustrating the complete pipeline from MIMIC-IV preprocessing 
+through fairness-constrained diffusion training to synthetic data generation and TSTR evaluation.
+

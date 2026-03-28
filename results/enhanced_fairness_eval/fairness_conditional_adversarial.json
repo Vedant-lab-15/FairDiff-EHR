@@ -1,0 +1,54 @@
+{
+  "synthetic": {
+    "performance": {
+      "accuracy": 0.9128014842300557,
+      "f1_score": 0.0,
+      "auc_score": 0.5202603355820793,
+      "pr_auc_score": 0.1189489335385992,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_prediction_rate": 0.0,
+      "true_negatives": 492,
+      "false_positives": 0,
+      "false_negatives": 47,
+      "true_positives": 0,
+      "n_test_samples": 539,
+      "n_positive_test": 47,
+      "n_predicted_positive": 0
+    },
+    "fairness": {
+      "demographic_parity_difference": 0.0,
+      "equalized_odds_difference": 0.0,
+      "selection_rate_group_0": 0.0,
+      "selection_rate_group_1": 0.0,
+      "selection_rate_overall": 0.0
+    },
+    "data_info": {
+      "n_train_samples": 5000,
+      "n_test_samples": 539,
+      "n_features": 167,
+      "task": "mortality",
+      "protected_attr": "gender",
+      "model_type": "xgboost",
+      "method_name": "FairDiff_Conditional_Adversarial"
+    }
+  },
+  "evaluation_config": {
+    "synthetic_path": "synthetic_data/conditional_adversarial_5k.npz",
+    "real_test_path": "processed_data/mimic_test.npz",
+    "task": "mortality",
+    "protected_attr": "gender",
+    "model_type": "xgboost",
+    "method_name": "FairDiff_Conditional_Adversarial"
+  },
+  "config": {
+    "task": "mortality",
+    "protected_attr": "gender",
+    "model_type": "xgboost",
+    "method_name": "FairDiff_Conditional_Adversarial",
+    "fairness_mode": "unknown",
+    "fairness_lambda": 0.0,
+    "epochs": "unknown"
+  },
+  "timestamp": "2026-01-25T10:53:49.588103"
+}

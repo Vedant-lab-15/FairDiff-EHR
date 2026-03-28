@@ -1,0 +1,20 @@
+
+\begin{table}[htbp]
+\centering
+\caption{Performance Comparison of FairDiff-EHR Methods on MIMIC-IV Dataset}
+\label{tab:fairdiff_results}
+\begin{tabular}{lccccc}
+\toprule
+Method & Accuracy & F1 Score & AUC & Training Time & Samples \\
+\midrule
+FairDiff-Adversarial & 0.800 & 0.000 & 0.489 & ~16 min & 5,000 \\
+FairDiff-Reweight & 0.800 & 0.000 & 0.494 & ~15 min & 5,000 \\
+
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Training performed on MIMIC-IV subset with 2,693 patients, 278 features, 30 timesteps.
+\item All methods trained for 50 epochs with batch size 64 on CPU.
+\end{tablenotes}
+\end{table}

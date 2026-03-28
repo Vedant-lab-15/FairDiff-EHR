@@ -1,0 +1,28 @@
+
+\begin{table*}[htbp]
+\centering
+\caption{Comprehensive Evaluation Results for FairDiff-EHR Methods with Enhanced Metrics}
+\label{tab:fairdiff_enhanced_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|cc|cc|cccc|cc}
+\hline
+\textbf{Method} & \textbf{JS Div.} & \textbf{Corr. Sim.} & \textbf{Demo. Bal.} & \textbf{Feat. Corr.} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Precision} & \textbf{Recall} & \textbf{TP} & \textbf{FP} \\
+\hline
+FairDiff (Adversarial) & 0.7598 & 0.0028 & 0.2223 & 0.0211 & 0.5 & 0.0872 & 0.0 & 0.0 & 0 & 0 \\
+FairDiff-C (Adversarial) & 0.7599 & 0.0128 & 0.2297 & 0.0214 & 0.5203 & 0.1189 & 0.0 & 0.0 & 0 & 0 \\
+FairDiff-C (Reweight) & 0.7598 & -0.0037 & 0.2213 & 0.0243 & 0.5106 & 0.1066 & 0.0 & 0.0 & 0 & 0 \\
+FairDiff (Reweight) & 0.7588 & -0.0203 & 0.2209 & 0.0205 & 0.5134 & 0.1189 & 0.0 & 0.0 & 0 & 0 \\
+\hline
+\end{tabular}%
+}
+\begin{tablenotes}
+\small
+\item JS Div.: Jensen-Shannon Divergence (lower is better)
+\item Corr. Sim.: Correlation Matrix Similarity (higher is better)
+\item Demo. Bal.: Demographic Balance Difference (lower is better)
+\item Feat. Corr.: Feature Correlation Difference (lower is better)
+\item ROC-AUC: Receiver Operating Characteristic AUC (higher is better)
+\item PR-AUC: Precision-Recall AUC (higher is better)
+\item TP: True Positives, FP: False Positives
+\end{tablenotes}
+\end{table*}

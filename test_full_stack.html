@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FairDiff-EHR Full Stack Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover { background: #0056b3; }
+        #progress {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        #progressBar {
+            height: 100%;
+            background: #28a745;
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 FairDiff-EHR Full Stack Test</h1>
+    
+    <div id="status"></div>
+    
+    <button onclick="testHealthCheck()">1. Test Health Check</button>
+    <button onclick="testGeneration()">2. Test Generation</button>
+    <button onclick="testWebSocket()">3. Test WebSocket</button>
+    
+    <div id="progress" style="display:none;">
+        <div id="progressBar"></div>
+    </div>
+    
+    <div id="results"></div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let currentJobId = null;
+        let ws = null;
+
+        function addStatus(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = message;
+            document.getElementById('status').appendChild(div);
+        }
+
+        async function testHealthCheck() {
+            addStatus('Testing health check...', 'info');
+            try {
+                const response = await fetch(`${API_URL}/api/health`);
+                const data = await response.json();
+                
+                if (data.status === 'healthy') {
+                    addStatus('✅ Health check passed!', 'success');
+                    addStatus(`Backend: ${data.backend_available}, Model: ${data.model_available}`, 'info');
+                } else {
+                    addStatus('❌ Health check failed', 'error');
+                }
+            } catch (error) {
+                addStatus(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testGeneration() {
+            addStatus('Starting generation test...', 'info');
+            document.getElementById('progress').style.display = 'block';
+            
+            try {
+                const config = {
+                    numPatients: 50,
+                    features: ['demographics', 'vitals'],
+                    dateRange: { start: '2020-01-01', end: '2023-12-31' },
+                    modelType: 'diffusion',
+                    privacyEpsilon: 1.0,
+                    correlationPreservation: true,
+                    rareEventInclusion: false
+                };
+
+                const response = await fetch(`${API_URL}/api/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ config })
+                });
+
+                const result = await response.json();
+                currentJobId = result.jobId;
+                
+                addStatus(`✅ Generation started! Job ID: ${currentJobId}`, 'success');
+                
+                // Poll for status
+                pollStatus(currentJobId);
+                
+            } catch (error) {
+                addStatus(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function pollStatus(jobId) {
+            try {
+                const response = await fetch(`${API_URL}/api/generate/${jobId}/status`);
+                const status = await response.json();
+                
+                // Update progress bar
+                document.getElementById('progressBar').style.width = `${status.progress}%`;
+                
+                addStatus(`Progress: ${status.progress.toFixed(1)}% - ${status.currentStep}`, 'info');
+                
+                if (status.status === 'completed') {
+                    addStatus('✅ Generation completed!', 'success');
+                    addStatus(`Dataset: ${status.result.rowCount} patients, ${status.result.columnCount} features`, 'info');
+                    document.getElementById('progress').style.display = 'none';
+                } else if (status.status === 'failed') {
+                    addStatus(`❌ Generation failed: ${status.error}`, 'error');
+                    document.getElementById('progress').style.display = 'none';
+                } else {
+                    // Continue polling
+                    setTimeout(() => pollStatus(jobId), 2000);
+                }
+            } catch (error) {
+                addStatus(`❌ Polling error: ${error.message}`, 'error');
+            }
+        }
+
+        function testWebSocket() {
+            if (!currentJobId) {
+                addStatus('⚠️ Please run generation test first', 'error');
+                return;
+            }
+
+            addStatus('Testing WebSocket connection...', 'info');
+            
+            try {
+                ws = new WebSocket(`ws://localhost:8000/api/ws/${currentJobId}`);
+                
+                ws.onopen = () => {
+                    addStatus('✅ WebSocket connected!', 'success');
+                };
+                
+                ws.onmessage = (event) => {
+                    const message = JSON.parse(event.data);
+                    addStatus(`📨 WebSocket message: ${message.type}`, 'info');
+                };
+                
+                ws.onerror = (error) => {
+                    addStatus('❌ WebSocket error', 'error');
+                };
+                
+                ws.onclose = () => {
+                    addStatus('WebSocket closed', 'info');
+                };
+                
+            } catch (error) {
+                addStatus(`❌ WebSocket error: ${error.message}`, 'error');
+            }
+        }
+
+        // Auto-test on load
+        window.onload = () => {
+            addStatus('🚀 Full Stack Test Ready', 'info');
+            addStatus('Click buttons to test each component', 'info');
+        };
+    </script>
+</body>
+</html>

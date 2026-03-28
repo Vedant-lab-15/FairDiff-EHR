@@ -1,0 +1,95 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Model checkpoints - DO NOT COMMIT
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Logs - DO NOT COMMIT
+logs/
+*.tfevents.*
+
+# Processed data - DO NOT COMMIT
+processed_data/
+*.npz
+
+# Temporary files
+temp_*
+*.tmp
+*.temp
+
+# Test outputs
+test_output.npz
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Files starting with # (special characters that can cause issues)
+\#*
+
+# Frontend project (keep separate)
+synthetic-ehr-frontend/
+SEHR/
+
+# Frontend project subdirectories
+training/
+
+# Data subproject (if not part of main project)
+# data/wipesure/

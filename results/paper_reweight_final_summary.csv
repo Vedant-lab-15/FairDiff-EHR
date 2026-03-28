@@ -1,0 +1,3 @@
+method,accuracy,f1_score,auc_score,demographic_parity_diff,equalized_odds_diff,n_train_samples,n_test_samples,protected_attr,fairness_mode,fairness_lambda,epochs
+synthetic,0.7996289424860853,0.0,0.5011171264071497,0.0,0.0,5000,539,gender,unknown,0.0,unknown
+baseline,0.7996289424860853,0.0,0.4875504855203231,0.0,0.0,5000,539,gender,unknown,0.0,unknown

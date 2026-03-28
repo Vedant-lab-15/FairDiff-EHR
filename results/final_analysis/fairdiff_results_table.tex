@@ -1,0 +1,25 @@
+
+\begin{table}[htbp]
+\centering
+\caption{Comprehensive Evaluation Results for FairDiff-EHR Methods}
+\label{tab:fairdiff_results}
+\begin{tabular}{l|cc|cc|cc}
+\hline
+\textbf{Method} & \textbf{JS Div.} & \textbf{Corr. Sim.} & \textbf{Demo. Bal.} & \textbf{Feat. Corr.} & \textbf{TSTR AUC} & \textbf{TSTR F1} \\
+\hline
+FairDiff (Adversarial) & 0.7598 & 0.0028 & 0.2223 & 0.0211 & 0.4814 & 0.0 \\
+FairDiff-C (Adversarial) & 0.7599 & 0.0128 & 0.2297 & 0.0214 & 0.6113 & 0.0 \\
+FairDiff-C (Reweight) & 0.7598 & -0.0037 & 0.2213 & 0.0243 & 0.5106 & 0.0 \\
+FairDiff (Reweight) & 0.7588 & -0.0203 & 0.2209 & 0.0205 & 0.501 & 0.1604 \\
+\hline
+\end{tabular}
+\begin{tablenotes}
+\small
+\item JS Div.: Jensen-Shannon Divergence (lower is better)
+\item Corr. Sim.: Correlation Matrix Similarity (higher is better)
+\item Demo. Bal.: Demographic Balance Difference (lower is better)
+\item Feat. Corr.: Feature Correlation Difference (lower is better)
+\item TSTR AUC: Train-on-Synthetic-Test-on-Real AUC (higher is better)
+\item TSTR F1: Train-on-Synthetic-Test-on-Real F1 Score (higher is better)
+\end{tablenotes}
+\end{table}

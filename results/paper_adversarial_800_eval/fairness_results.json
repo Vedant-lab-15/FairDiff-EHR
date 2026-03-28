@@ -1,0 +1,70 @@
+{
+  "synthetic": {
+    "performance": {
+      "accuracy": 0.9128014842300557,
+      "f1_score": 0.0,
+      "auc_score": 0.47716658017644,
+      "pr_auc_score": 0.11374149659863947,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_prediction_rate": 0.0,
+      "true_negatives": 492,
+      "false_positives": 0,
+      "false_negatives": 47,
+      "true_positives": 0,
+      "n_test_samples": 539,
+      "n_positive_test": 47,
+      "n_predicted_positive": 0
+    },
+    "fairness": {
+      "demographic_parity_difference": 0.0,
+      "equalized_odds_difference": 0.0,
+      "selection_rate_group_0": 0.0,
+      "selection_rate_group_1": 0.0,
+      "selection_rate_overall": 0.0
+    },
+    "statistical_fidelity": {
+      "mean_js_divergence": 0.8840309356644354,
+      "median_js_divergence": 0.8072844976525423,
+      "max_js_divergence": 1.0,
+      "mean_ks_pvalue": 0.0,
+      "median_ks_pvalue": 0.0,
+      "min_ks_pvalue": 0.0,
+      "mmd_rbf": 0.9867879527500154
+    },
+    "label_distribution": {
+      "synthetic_positive_proportion": 0.2,
+      "real_positive_proportion": 0.08719851576994433,
+      "positive_proportion_difference": 0.11280148423005568,
+      "label_chi2_statistic": 0.0,
+      "label_chi2_pvalue": 1.0
+    },
+    "data_info": {
+      "n_train_samples": 5000,
+      "n_test_samples": 539,
+      "n_features": 167,
+      "task": "mortality",
+      "protected_attr": "gender",
+      "model_type": "xgboost",
+      "method_name": "FairDiff-800-Epochs"
+    }
+  },
+  "evaluation_config": {
+    "synthetic_path": "synthetic_data/paper_adversarial_800_5k.npz",
+    "real_test_path": "processed_data/mimic_test.npz",
+    "task": "mortality",
+    "protected_attr": "gender",
+    "model_type": "xgboost",
+    "method_name": "FairDiff-800-Epochs"
+  },
+  "config": {
+    "task": "mortality",
+    "protected_attr": "gender",
+    "model_type": "xgboost",
+    "method_name": "FairDiff-800-Epochs",
+    "fairness_mode": "unknown",
+    "fairness_lambda": 0.0,
+    "epochs": "unknown"
+  },
+  "timestamp": "2026-01-25T13:12:17.476104"
+}

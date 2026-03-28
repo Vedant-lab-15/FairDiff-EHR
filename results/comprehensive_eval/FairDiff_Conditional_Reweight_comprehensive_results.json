@@ -1,0 +1,37 @@
+{
+  "method_name": "FairDiff_Conditional_Reweight",
+  "evaluation_config": {
+    "synthetic_path": "synthetic_data/conditional_reweight_5k.npz",
+    "real_train_path": "processed_data/mimic_train.npz",
+    "real_test_path": "processed_data/mimic_test.npz",
+    "protected_attr": "gender",
+    "enable_tstr": true,
+    "enable_privacy": false
+  },
+  "statistical_fidelity": {
+    "js_divergence_mean": 0.7597590991683502,
+    "js_divergence_std": 0.01661498729424206,
+    "ks_statistic_mean": 0.5198538090547461,
+    "ks_statistic_std": 0.01649441701447544,
+    "ks_pvalue_mean": 3.9e-321,
+    "correlation_frobenius_norm": 49.73916824617325,
+    "correlation_similarity": -0.0037102536407316936,
+    "mean_absolute_error": 0.29194673791998993,
+    "std_absolute_error": 4.7634508747311095
+  },
+  "fairness": {
+    "demographic_balance_diff": 0.22132751578165613,
+    "feature_correlation_diff": 0.0242691932205464,
+    "feature_correlation_mae": 0.0242691932205464,
+    "group_statistics_diff": 0.29900844912188673
+  },
+  "tstr": {
+    "tstr_accuracy": 0.9128014842300557,
+    "tstr_f1_score": 0.0,
+    "tstr_precision": 0.0,
+    "tstr_recall": 0.0,
+    "tstr_auc": 0.5106382978723404,
+    "tstr_demographic_parity_diff": 0.0,
+    "tstr_equalized_odds_diff": 0.0
+  }
+}

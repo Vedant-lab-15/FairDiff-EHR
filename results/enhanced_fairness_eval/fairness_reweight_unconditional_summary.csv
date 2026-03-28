@@ -1,0 +1,2 @@
+method,accuracy,f1_score,auc_score,pr_auc_score,precision,recall,positive_prediction_rate,true_negatives,false_positives,false_negatives,true_positives,demographic_parity_diff,equalized_odds_diff,n_train_samples,n_test_samples,protected_attr,fairness_mode,fairness_lambda,epochs
+FairDiff_Reweight_Unconditional,0.9128014842300557,0.0,0.5134492302369833,0.1189489335385992,0.0,0.0,0.0,492,0,47,0,0.0,0.0,5000,539,gender,unknown,0.0,unknown

@@ -1,0 +1,86 @@
+# FairDiff-EHR Configuration File
+# Default settings for fairness-constrained diffusion models
+
+# Model Configuration
+model:
+  input_dim: 128  # Will be auto-detected from data
+  hidden_dim: 128
+  num_layers: 4
+  time_emb_dim: 64
+  max_seq_len: 100
+
+# Training Configuration
+training:
+  batch_size: 64
+  learning_rate: 1e-4
+  epochs: 100
+  num_timesteps: 1000
+  beta_start: 1e-4
+  beta_end: 0.02
+  
+  # Optimizer settings
+  weight_decay: 1e-4
+  gradient_clip_norm: 1.0
+
+# Fairness Configuration
+fairness:
+  enabled: true
+  mode: "reweight"  # Options: reweight, adversarial, proxy
+  lambda: 0.1
+  metric: "demographic_parity"  # Options: demographic_parity, equalized_odds
+  protected_attr: "gender"  # Options: gender, age_group, ethnicity
+
+# Data Configuration
+data:
+  protected_attributes:
+    - gender
+    - age_group
+    - ethnicity
+  
+  # Data preprocessing
+  normalize: true
+  handle_missing: "mean_impute"
+
+# Logging and Saving
+logging:
+  log_interval: 100
+  save_interval: 10
+  tensorboard: true
+  
+paths:
+  save_dir: "checkpoints"
+  log_dir: "logs"
+  data_dir: "data"
+
+# Evaluation Configuration
+evaluation:
+  tasks:
+    - mortality
+    - readmission
+  
+  models:
+    - xgboost
+    - logistic
+  
+  metrics:
+    performance:
+      - accuracy
+      - f1_score
+      - auc_score
+    
+    fairness:
+      - demographic_parity_difference
+      - equalized_odds_difference
+      - selection_rate
+
+# Generation Configuration
+generation:
+  num_samples: 10000
+  batch_size: 100
+  num_inference_steps: null  # Use all timesteps by default
+  
+# Hardware Configuration
+hardware:
+  device: "auto"  # auto, cpu, cuda
+  mixed_precision: false
+  num_workers: 4

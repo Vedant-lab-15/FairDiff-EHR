@@ -1,0 +1,71 @@
+[
+  {
+    "job_id": "job_1769338218511",
+    "target_id": "document1.txt",
+    "wipe_method": "dod_3pass",
+    "overwrite_passes": 3,
+    "start_time": 1769338218.5111303,
+    "end_time": 1769338218.5156004,
+    "status": "completed",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "current_hash": "2d3e8d381c137f65f1eb737445f9389d9aa18d9562f42bf74b62cd37aa4e9728"
+  },
+  {
+    "job_id": "job_1769338218616",
+    "target_id": "database.db",
+    "wipe_method": "dod_7pass",
+    "overwrite_passes": 7,
+    "start_time": 1769338218.6173906,
+    "end_time": 1769338218.628384,
+    "status": "completed",
+    "previous_hash": "2d3e8d381c137f65f1eb737445f9389d9aa18d9562f42bf74b62cd37aa4e9728",
+    "current_hash": "65ebb281821d0bcef8a4a4f4740290e0f96e493f29069ad4381ac6742fb69063"
+  },
+  {
+    "job_id": "job_1769338218730",
+    "target_id": "config.json",
+    "wipe_method": "gutmann_35pass",
+    "overwrite_passes": 35,
+    "start_time": 1769338218.7306623,
+    "end_time": 1769338218.7855196,
+    "status": "completed",
+    "previous_hash": "65ebb281821d0bcef8a4a4f4740290e0f96e493f29069ad4381ac6742fb69063",
+    "current_hash": "2dc6f71ae521d81c8c73b42e1e40555ad2d2cff1434888875fd6be3a60ef8923"
+  },
+  {
+    "job_id": "job_1769338704005915",
+    "target_id": "sensitive_doc.pdf",
+    "wipe_method": "dod_3pass",
+    "overwrite_passes": 3,
+    "start_time": 1769338704.006016,
+    "end_time": 1769338704.0070963,
+    "execution_time": 0.0010802745819091797,
+    "status": "completed",
+    "previous_hash": "2dc6f71ae521d81c8c73b42e1e40555ad2d2cff1434888875fd6be3a60ef8923",
+    "current_hash": "5c751ee5fbed1f11823b0b53980bfdc4416c69a79b15e02f7cb903c7716f80cd"
+  },
+  {
+    "job_id": "job_1769338704018632",
+    "target_id": "database_backup.sql",
+    "wipe_method": "dod_7pass",
+    "overwrite_passes": 7,
+    "start_time": 1769338704.0189826,
+    "end_time": 1769338704.022311,
+    "execution_time": 0.0033283233642578125,
+    "status": "completed",
+    "previous_hash": "5c751ee5fbed1f11823b0b53980bfdc4416c69a79b15e02f7cb903c7716f80cd",
+    "current_hash": "09a32ad5b8218a7b72ffed6e8e9bce395523a84156dac89480f3ab92c15ab20c"
+  },
+  {
+    "job_id": "job_1769338704033877",
+    "target_id": "crypto_keys.bin",
+    "wipe_method": "gutmann_35pass",
+    "overwrite_passes": 35,
+    "start_time": 1769338704.034113,
+    "end_time": 1769338704.0529022,
+    "execution_time": 0.018789291381835938,
+    "status": "completed",
+    "previous_hash": "09a32ad5b8218a7b72ffed6e8e9bce395523a84156dac89480f3ab92c15ab20c",
+    "current_hash": "067fe0c28a0bd28dfd461bf7a9f6c127c528013fbcb4ee0c869342577ff7c2ea"
+  }
+]
